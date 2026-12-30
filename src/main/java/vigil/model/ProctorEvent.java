@@ -50,11 +50,11 @@ public abstract class ProctorEvent implements FileStorable {
 
         switch (parts[1]) {
             case "FOCUS_LOST":
-                return new FocusLostEvent(time, studentId, examId);
+                return new FocusLostEvent(time, studentId, examId); //returning if switched window
             case "FULLSCREEN_EXIT":
-                return new FullscreenExitEvent(time, studentId, examId);
+                return new FullscreenExitEvent(time, studentId, examId); //returning if exitted or minimized
             case "CLIPBOARD":
-                return new ClipboardEvent(time, studentId, examId);
+                return new ClipboardEvent(time, studentId, examId); //returning if copy pasted something
             default:
                 throw new InvalidInputException("Unknown event type: " + parts[1]);
         }
