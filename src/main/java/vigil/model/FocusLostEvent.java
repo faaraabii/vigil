@@ -2,6 +2,10 @@ package vigil.model;
 
 import java.time.LocalDateTime;
 
+import vigil.storage.FileHandler;
+
+import java.time.LocalDateTime;
+
 /** Owner: member 3. */
 public class FocusLostEvent extends ProctorEvent {
 
@@ -11,11 +15,11 @@ public class FocusLostEvent extends ProctorEvent {
 
     @Override
     public int getSeverity() {
-        throw new UnsupportedOperationException("TODO member 3");
+        return 3;
     }
 
     @Override
     public String toFileLine() {
-        throw new UnsupportedOperationException("TODO member 3");
+        return FileHandler.join("EVENT", "FOCUS_LOST", getTime().toString());
     }
 }

@@ -1,6 +1,7 @@
 package vigil.model;
 
 import java.time.LocalDateTime;
+import vigil.storage.FileHandler;
 
 /** Owner: member 3. */
 public class FullscreenExitEvent extends ProctorEvent {
@@ -11,11 +12,11 @@ public class FullscreenExitEvent extends ProctorEvent {
 
     @Override
     public int getSeverity() {
-        throw new UnsupportedOperationException("TODO member 3");
+        return 2;
     }
 
     @Override
     public String toFileLine() {
-        throw new UnsupportedOperationException("TODO member 3");
+        return FileHandler.join("EVENT", "FULLSCREEN_EXIT", getTime().toString());
     }
 }
