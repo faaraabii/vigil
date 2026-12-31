@@ -3,19 +3,26 @@ package vigil.model;
 /** Owner: member 2. Pick `count` questions of this difficulty that are worth `marks` each. */
 public class PaperRule {
 
+    private final Difficulty difficulty;
+    private final int marks;
+    private final int count;
+
+
     public PaperRule(Difficulty difficulty, int marks, int count) {
-        throw new UnsupportedOperationException("TODO member 2");
+        this.difficulty = difficulty;
+        this.marks = marks;
+        this.count = count;
     }
 
     public Difficulty getDifficulty() {
-        throw new UnsupportedOperationException("TODO member 2");
+        return this.difficulty;
     }
 
     public int getMarks() {
-        throw new UnsupportedOperationException("TODO member 2");
+        return this.marks;
     }
 
     public int getCount() {
-        throw new UnsupportedOperationException("TODO member 2");
+        return this.count;
     }
 }
