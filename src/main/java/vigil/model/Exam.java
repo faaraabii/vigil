@@ -97,7 +97,10 @@ public class Exam implements FileStorable, Searchable {
         LocalDateTime end = DateUtil.parse(lineElements[4]);
 
         int durationMinutes = Integer.parseInt(lineElements[5]);
-        List<String> studentIds = new ArrayList<>(Arrays.asList(lineElements[6].split(",")));
+        List<String> studentIds = new ArrayList<>();
+        if (!lineElements[6].isEmpty()) {
+            studentIds.addAll(Arrays.asList(lineElements[6].split(",")));
+        }
 
         PaperMode mode = PaperMode.valueOf(lineElements[7]);
 
@@ -105,6 +108,7 @@ public class Exam implements FileStorable, Searchable {
         List<PaperRule> rules = new ArrayList<>();
 
         for(String elem: rulesPrimary){
+            if(elem.isEmpty()) continue;
             String[] ruleString = elem.split(":");
             Difficulty diff = Difficulty.valueOf(ruleString[0]);
             int marks = Integer.parseInt(ruleString[1]);
