@@ -11,9 +11,7 @@ public final class DateUtil {
 
     public static LocalDateTime parse(String text) throws InvalidInputException {
         try{
-            DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a");
-            LocalDateTime parsed = LocalDateTime.parse(text, format);
-
+            LocalDateTime parsed = LocalDateTime.parse(text);
             return parsed;
         }
 
@@ -24,9 +22,6 @@ public final class DateUtil {
     }
 
     public static String format(LocalDateTime time) {
-            DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a");
-            String text = time.format(format);
-
-            return text;
+            return time.toString();
     }
 }
