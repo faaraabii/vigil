@@ -1,6 +1,8 @@
 package vigil.model;
 
-/** Owner: member 1. */
+import vigil.storage.FileHandler;
+
+/** Owner: member 1. Teacher account. */
 public class Teacher extends User {
 
     public Teacher(String id, String name, String email, String passwordHash) {
@@ -9,11 +11,11 @@ public class Teacher extends User {
 
     @Override
     public String getDashboard() {
-        throw new UnsupportedOperationException("TODO member 1");
+        return "Teacher";
     }
 
     @Override
     public String toFileLine() {
-        throw new UnsupportedOperationException("TODO member 1");
+        return FileHandler.join(getId(), "TEACHER", getName(), getEmail(), getPasswordHash());
     }
 }
